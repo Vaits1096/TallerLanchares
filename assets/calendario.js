@@ -71,7 +71,8 @@
       var clases = ['calendario__celda'];
       var finde = d.getDay() === 0 || d.getDay() === 6;
       if (finde) clases.push('calendario__celda--finde');
-      if (evs.some(function (e) { return e.tipo === 'festivo'; })) clases.push('calendario__celda--festivo');
+      // Los fines de semana se dejan normales aunque caigan en vacaciones
+      if (!finde && evs.some(function (e) { return e.tipo === 'festivo'; })) clases.push('calendario__celda--festivo');
       if (evs.some(function (e) { return e.tipo === 'clase'; })) clases.push('calendario__celda--clase');
       var taller = evs.filter(function (e) { return e.tipo === 'taller'; })[0];
       if (taller) clases.push('calendario__celda--taller');
