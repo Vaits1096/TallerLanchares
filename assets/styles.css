@@ -1603,6 +1603,3 @@ a.calendario__celda--taller:hover { background: var(--terracota); border-color: 
   .calendario__que { grid-column: 1; }
   .calendario__celda { font-size: 0.8rem; }
 }
-.calendario__celda--clase { border-color: var(--ink); font-weight: 400; }
-.calendario__muestra--clase { border: 1px solid var(--ink); background: var(--paper); }
-.calendario__item--clase .calendario__cuando { color: var(--ink); }
