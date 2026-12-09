@@ -26,7 +26,9 @@
   // Cada entrada: { tipo, desde, hasta, nombre, enlace }
   var eventos = (datos.festivos || []).map(function (f) {
     return { tipo: 'festivo', desde: fecha(f.desde), hasta: fecha(f.hasta || f.desde), nombre: f.nombre };
-  }).concat((datos.talleres || []).map(function (t) {
+  }).concat((datos.clase || []).map(function (c) {
+    return { tipo: 'clase', desde: fecha(c.desde), hasta: fecha(c.hasta || c.desde), nombre: c.nombre };
+  })).concat((datos.talleres || []).map(function (t) {
     return { tipo: 'taller', desde: fecha(t.fecha), hasta: fecha(t.fecha), nombre: t.nombre, enlace: t.enlace, horario: t.horario };
   }));
 
@@ -70,6 +72,7 @@
       var finde = d.getDay() === 0 || d.getDay() === 6;
       if (finde) clases.push('calendario__celda--finde');
       if (evs.some(function (e) { return e.tipo === 'festivo'; })) clases.push('calendario__celda--festivo');
+      if (evs.some(function (e) { return e.tipo === 'clase'; })) clases.push('calendario__celda--clase');
       var taller = evs.filter(function (e) { return e.tipo === 'taller'; })[0];
       if (taller) clases.push('calendario__celda--taller');
       if (clave(d) === hoyClave) clases.push('calendario__celda--hoy');
@@ -93,7 +96,9 @@
     }
     lista.innerHTML = delMes.map(function (e) {
       var cuando = clave(e.desde) === clave(e.hasta) ? corta(e.desde) : corta(e.desde) + ' &#8211; ' + corta(e.hasta);
-      var que = e.tipo === 'festivo' ? 'Sin clase' : 'Taller especial' + (e.horario ? ' &#183; ' + e.horario : '');
+      var que = e.tipo === 'festivo' ? 'Sin clase'
+        : e.tipo === 'clase' ? 'Clase en su horario habitual, aunque no haya cole'
+        : 'Taller especial' + (e.horario ? ' &#183; ' + e.horario : '');
       var nombre = e.enlace ? '<a href="' + e.enlace + '">' + e.nombre + '</a>' : e.nombre;
       return '<li class="calendario__item calendario__item--' + e.tipo + '">' +
         '<span class="calendario__cuando">' + cuando + '</span>' +
