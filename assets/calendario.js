@@ -86,12 +86,15 @@
 
     // --- Lista del mes (lo que lee también un lector de pantalla) ----
     var primero = new Date(y, m, 1), ultimoDia = new Date(y, m, ultimo);
-    var delMes = eventos.filter(function (e) { return e.desde <= ultimoDia && e.hasta >= primero; })
+    // Debajo del calendario solo se listan los talleres especiales
+    var delMes = eventos.filter(function (e) { return e.tipo === 'taller' && e.desde <= ultimoDia && e.hasta >= primero; })
       .sort(function (a, b) { return a.desde - b.desde; });
     if (!delMes.length) {
-      lista.innerHTML = '<li class="calendario__nada">Este mes hay clase todos los d&#237;as de su horario.</li>';
+      lista.innerHTML = '';
+      lista.hidden = true;
       return;
     }
+    lista.hidden = false;
     lista.innerHTML = delMes.map(function (e) {
       var cuando = clave(e.desde) === clave(e.hasta) ? corta(e.desde) : corta(e.desde) + ' &#8211; ' + corta(e.hasta);
       var que = e.tipo === 'festivo' ? 'Sin clase' : 'Taller especial' + (e.horario ? ' &#183; ' + e.horario : '');
