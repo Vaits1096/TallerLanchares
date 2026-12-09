@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" />
-<link rel="stylesheet" href="assets/styles.css?v=76" />
-<script src="assets/site.js?v=76" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=77" />
+<script src="assets/site.js?v=77" defer></script>
 </head>
 <body>
 
@@ -71,6 +71,7 @@
     <a class="btn" href="https://wa.me/34660671394?text=%C2%A1Hola%21%20Quiero%20reservar%20plaza%20en%20las%20clases%20de%20dibujo%20y%20pintura." target="_blank" rel="noreferrer">Reservar plaza <span class="btn__arrow">&#8594;</span></a>
       <a class="btn btn--ghost" href="inscripcion.html">Ficha de inscripci&#243;n</a>
     <a class="btn btn--ghost" href="#horarios">Ver horarios</a>
+    <a class="btn btn--ghost" href="#calendario-curso">Calendario</a>
   </div>
 </section>
 
@@ -275,6 +276,61 @@
 
   </div>
 </section>
+
+<section class="wrap section" id="calendario-curso">
+  <div class="section__head" data-reveal>
+    <p class="eyebrow">Calendario del curso</p>
+    <h2 class="display h2">D&#237;as sin clase y talleres de fin de semana</h2>
+    <p class="calendario__intro">Seguimos el calendario escolar de Logro&#241;o: los d&#237;as festivos y las vacaciones del cole tampoco hay clase en el taller.</p>
+  </div>
+
+  <div class="calendario" id="calendario" data-reveal>
+    <div class="calendario__cabecera">
+      <button type="button" class="calendario__flecha" data-cal="antes" aria-label="Mes anterior">&#8592;</button>
+      <p class="calendario__mes" aria-live="polite"></p>
+      <button type="button" class="calendario__flecha" data-cal="despues" aria-label="Mes siguiente">&#8594;</button>
+    </div>
+    <div class="calendario__rejilla" aria-hidden="true"></div>
+    <ul class="leyenda calendario__leyenda">
+      <li class="leyenda__item"><span class="calendario__muestra calendario__muestra--festivo" aria-hidden="true"></span>Sin clase</li>
+      <li class="leyenda__item"><span class="calendario__muestra calendario__muestra--taller" aria-hidden="true"></span>Taller especial</li>
+    </ul>
+    <ul class="calendario__lista"></ul>
+  </div>
+</section>
+
+<!--
+  FECHAS DEL CALENDARIO. Para cambiarlas basta con editar esta lista.
+  - festivos: días sin clase. "hasta" solo si son varios días seguidos.
+  - talleres: talleres especiales de fin de semana, con su página.
+  Formato de fecha: año-mes-día (2027-03-25).
+  Festivos sacados del calendario escolar 2026/27 de La Rioja
+  (BOR, Resolución 34/2026) y de los días locales de Logroño.
+-->
+<script type="application/json" id="calendario-datos">
+{
+  "desde": "2026-09-01",
+  "hasta": "2027-06-30",
+  "festivos": [
+    { "desde": "2026-09-21", "hasta": "2026-09-25", "nombre": "Fiestas de San Mateo" },
+    { "desde": "2026-10-12", "nombre": "Fiesta Nacional de España" },
+    { "desde": "2026-12-07", "nombre": "Puente de la Constitución" },
+    { "desde": "2026-12-08", "nombre": "Inmaculada Concepción" },
+    { "desde": "2026-12-23", "hasta": "2027-01-06", "nombre": "Vacaciones de Navidad" },
+    { "desde": "2027-02-26", "nombre": "Día de la Comunidad Educativa" },
+    { "desde": "2027-03-25", "hasta": "2027-04-04", "nombre": "Vacaciones de Semana Santa" },
+    { "desde": "2027-06-09", "nombre": "Día de La Rioja" },
+    { "desde": "2027-06-10", "hasta": "2027-06-11", "nombre": "Fiestas de San Bernabé" }
+  ],
+  "talleres": [
+    { "fecha": "2026-10-17", "nombre": "Cómo pintar una flor a pastel", "horario": "10:00 – 14:00", "enlace": "taller-flor-pastel.html" },
+    { "fecha": "2026-10-31", "nombre": "Taller de Halloween", "horario": "10:00 – 13:00", "enlace": "taller-halloween.html" },
+    { "fecha": "2026-12-13", "nombre": "Tarjetas navideñas en acuarela", "horario": "10:00 – 13:00", "enlace": "taller-tarjetas-navidenas.html" },
+    { "fecha": "2026-12-19", "nombre": "Taller de Navidad", "horario": "10:00 – 12:00", "enlace": "taller-navidad.html" }
+  ]
+}
+</script>
+<script src="assets/calendario.js?v=1" defer></script>
 
 <section class="wrap section">
   <div class="section__head" data-reveal>

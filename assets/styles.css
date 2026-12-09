@@ -1549,3 +1549,57 @@ ul, ol { padding: 0; list-style: none; }
 .realizados__titulo { margin-top: clamp(56px, 8vw, 88px); margin-bottom: clamp(20px, 3vw, 32px); }
 .taller--realizado { filter: grayscale(1); }
 .taller--realizado .taller__marco img { opacity: 0.85; }
+
+/* ---------------------------------------------------------
+   Calendario del curso (Horarios y tarifas)
+   --------------------------------------------------------- */
+.calendario__intro { max-width: 52ch; color: var(--ink-soft); margin-top: 10px; }
+.calendario { max-width: 460px; margin-inline: auto; }
+.calendario__cabecera { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.calendario__mes {
+  font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  text-transform: capitalize; text-align: center;
+}
+.calendario__flecha {
+  width: 42px; height: 42px; border: 1px solid var(--line); background: transparent;
+  color: var(--ink); font-size: 1.05rem; cursor: pointer; transition: border-color 160ms, color 160ms;
+}
+.calendario__flecha:hover:not(:disabled) { border-color: var(--terracota); color: var(--terracota); }
+.calendario__flecha:disabled { opacity: 0.3; cursor: default; }
+.calendario__rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendario__dia-semana {
+  text-align: center; font-size: 0.62rem; letter-spacing: 0.2em; color: var(--ink-soft); padding-bottom: 6px;
+}
+.calendario__celda {
+  aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-soft); background: var(--paper);
+  font-size: 0.9rem; text-decoration: none; color: var(--ink); position: relative;
+}
+.calendario__celda--vacia { border-color: transparent; background: transparent; }
+.calendario__celda--finde { color: var(--ink-soft); background: transparent; }
+.calendario__celda--festivo {
+  background: var(--terracota-banda); border-color: transparent; color: var(--terracota);
+}
+.calendario__celda--festivo .calendario__num { text-decoration: line-through; text-decoration-thickness: 1px; }
+.calendario__celda--taller { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 400; }
+a.calendario__celda--taller:hover { background: var(--terracota); border-color: var(--terracota); }
+.calendario__celda--hoy { outline: 1px solid var(--terracota); outline-offset: -4px; }
+.calendario__leyenda { justify-content: center; margin: 18px 0 8px; }
+.calendario__muestra { width: 13px; height: 13px; }
+.calendario__muestra--festivo { background: var(--terracota-banda); }
+.calendario__muestra--taller { background: var(--ink); }
+.calendario__lista { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--line-soft); }
+.calendario__item, .calendario__nada {
+  display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.92rem;
+}
+.calendario__nada { display: block; color: var(--ink-soft); }
+.calendario__cuando { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracota); padding-top: 4px; }
+.calendario__nombre a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.calendario__nombre a:hover { color: var(--terracota); border-color: var(--terracota); }
+.calendario__que { grid-column: 2; font-size: 0.78rem; color: var(--ink-soft); }
+@media (max-width: 520px) {
+  .calendario__item { grid-template-columns: 1fr; }
+  .calendario__que { grid-column: 1; }
+  .calendario__celda { font-size: 0.8rem; }
+}
